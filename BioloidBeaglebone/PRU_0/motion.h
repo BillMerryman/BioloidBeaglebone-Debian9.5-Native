@@ -121,6 +121,7 @@ void motionProcessInstruction(void);
 bool motionDoPage(byte pageNumber);
 bool motionDoPose(int pageNumber, int poseNumber);
 bool motionLoadPage(byte pageNumber, MOTION_PAGE *page);
+bool motionCopyPage(byte pageNumber, MOTION_PAGE *page);
 bool motionScenePlaying(void);
 void motionSceneBreak(void);
 void motionSceneStop(void);
