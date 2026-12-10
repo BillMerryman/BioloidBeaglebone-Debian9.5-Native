@@ -3,28 +3,29 @@
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
 		<item value="257" key="DIALOG_WIDTH"/>
 		<item value="58" key="DIALOG_Y_ORIGIN"/>
-		<item value="381" key="DIALOG_HEIGHT"/>
 		<item value="4" key="DIALOG_X_ORIGIN"/>
+		<item value="381" key="DIALOG_HEIGHT"/>
 		<item value="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI" key="DIALOG_FONT_NAME"/>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
 		<item value="true" key="wrap"/>
-		<item value="false" key="isRegEx"/>
 		<item value="true" key="casesensitive"/>
+		<item value="false" key="isRegEx"/>
 		<item value="false" key="incremental"/>
 		<item value="false" key="wholeword"/>
-		<item value="darknetNonMaximaSuppressionThreshold" key="selection"/>
+		<item value="UARTError" key="selection"/>
 		<list key="findhistory">
+			<item value="UARTError"/>
+			<item value="0xFF"/>
 			<item value="nmsThreshold"/>
 			<item value="darknetConfidence"/>
 			<item value="confThreshold"/>
 			<item value="classes"/>
 			<item value="caffeClasses"/>
 			<item value="net"/>
-			<item value="resized"/>
-			<item value="size_t"/>
 		</list>
 		<list key="replacehistory">
+			<item value="UART_PACKET_FLAG_SENTINEL_VALUE"/>
 			<item value="darknetNonMaximaSuppressionThreshold"/>
 			<item value="darknetConfidence"/>
 			<item value="caffeClasses"/>
@@ -32,7 +33,6 @@
 			<item value="caffeNet"/>
 			<item value="Manager"/>
 			<item value=""/>
-			<item value="manager"/>
 		</list>
 	</section>
 </section>

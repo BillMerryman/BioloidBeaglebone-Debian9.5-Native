@@ -1,8 +1,13 @@
-/*
- * PRUInterop0.h
+/** @file PRUInterop0.h
+ *  @brief
+ *
+ *
+ *
+ *  @author Bill
+ *  @bug No known bugs.
  *
  *  Created on: Nov 4, 2017
- *      Author: Bill
+ *
  */
 
 #ifndef PRUINTEROP0_H_

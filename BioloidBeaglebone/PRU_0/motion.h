@@ -1,8 +1,15 @@
-/*
- * motion.h
+/** @file motion.h
+ *  @brief Functions for translating motion pages to servo positions over time.
+ *
+ *  These functions load motion pages and maintain state over time that is
+ *  transferred to servos as positions, thus resulting in the servo motions,
+ *  and so the robot motion, as described by the motion page.
+ *
+ *  @author Bill Merryman
+ *  @bug No known bugs.
  *
  *  Created on: Dec 22, 2013
- *      Author: Bill
+ *
  */
 
 #ifndef MOTION_H_

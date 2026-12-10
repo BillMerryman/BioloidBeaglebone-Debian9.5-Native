@@ -1,8 +1,13 @@
-/*
- * uart.h
+/** @file uart.h
+ *  @brief Functions for communicating from the PRU to the servos
+ *
+ *  These functions are for communicating from the PRU to the servos.
+ *
+ *  @author Bill Merryman
+ *  @bug No known bugs.
  *
  *  Created on: Dec 27, 2015
- *      Author: Bill
+ *
  */
 
 #ifndef UART_H_
@@ -29,6 +34,7 @@
 #define UART_CLEAR_RECEIVE_BUFFER					uartRxReadPosition=uartRxWritePosition=0
 #define UART_CLEAR_ALL_BUFFERS						UART_CLEAR_TRANSMIT_BUFFER, UART_CLEAR_RECEIVE_BUFFER
 
+#define UART_PACKET_FLAG_SENTINEL_VALUE				0xFF
 #define UART_PACKET_FLAG_WIDTH						2
 #define UART_ID_WIDTH								1
 #define UART_ID_POSITION							2
@@ -49,14 +55,21 @@
 #define UART_TX_PARAMETERS_READ_LENGTH_WIDTH		1
 
 #define	UART_RX_NO_ERROR							0
+#define	UART_RX_INPUT_VOLTAGE_ERROR					(1<<0)
+#define	UART_RX_ANGLE_LIMIT_ERROR					(1<<1)
+#define	UART_RX_OVERHEATING_ERROR					(1<<2)
+#define	UART_RX_RANGE_ERROR							(1<<3)
+#define	UART_RX_CHECKSUM_ERROR						(1<<4)
+#define	UART_RX_OVERLOAD_ERROR						(1<<5)
+#define	UART_RX_INSTRUCTION_ERROR					(1<<6)
 #define UART_RX_GENERAL_ERROR						(1<<7)
 #define UART_RX_TIMEOUT								(1<<8)
 #define UART_RX_HEADER_ERROR						(1<<9)
 #define UART_RX_ID_ERROR							(1<<10)
 #define UART_RX_LENGTH_ERROR						(1<<11)
-#define UART_RX_CHECKSUM_ERROR						(1<<12)
 
 #define BUFFER_SIZE									256
+#define BUFFER_USABLE_SIZE							BUFFER_SIZE - 1
 
 #define UART_TRANSMIT_ENABLE						__R30 |= (0x00000001 << 7)
 #define UART_RECEIVE_ENABLE							__R30 &= ~(0x00000001 << 7)
@@ -64,13 +77,13 @@
 typedef enum
 {
 
-	UARTRxNoError = 0,
-	UARTRxGeneralError = 128,
-	UARTRxTimeout = 256,
-	UARTRxHeaderError = 512,
-	UARTRxIdError = 1024,
-	UARTRxLengthError = 2048,
-	UARTRxChecksumError = 4096,
+	UARTRxNoError = 		UART_RX_NO_ERROR,
+	UARTRxGeneralError = 	UART_RX_GENERAL_ERROR,
+	UARTRxTimeout = 		UART_RX_TIMEOUT,
+	UARTRxHeaderError = 	UART_RX_HEADER_ERROR,
+	UARTRxIdError = 		UART_RX_ID_ERROR,
+	UARTRxLengthError = 	UART_RX_LENGTH_ERROR,
+	UARTRxChecksumError = 	UART_RX_CHECKSUM_ERROR,
 
 } UARTError;
 

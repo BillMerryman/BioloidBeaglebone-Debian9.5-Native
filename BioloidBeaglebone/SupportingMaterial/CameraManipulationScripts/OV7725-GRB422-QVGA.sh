@@ -1,0 +1,26 @@
+i2cset -f -y 0x01 0x21 0x12 0x80 #reset all to default
+sleep .5
+i2cset -f -y 0x01 0x21 0x0D 0x01 #set the phase lock loop to bypass
+sleep .5
+i2cset -f -y 0x01 0x21 0x08 0x80 #Exposure Value
+sleep .5
+i2cset -f -y 0x01 0x21 0x0C 0x20 #swap blue and red, don't swap Y/UV
+sleep .5
+i2cset -f -y 0x01 0x21 0x12 0x42 #set to QVGA
+sleep .5
+i2cset -f -y 0x01 0x21 0x13 0x80 #Disable Fine AEC AGC AWB AEC
+sleep .5
+#i2cset -f -y 0x01 0x21 0x14 0x8A #Historgram or Average AEC/AGC control
+#sleep .5
+#i2cset -f -y 0x01 0x21 0x64 0x10 #Turn off interpolation, black defect, and white defect correction until color issues can be worked out
+#sleep .5
+#i2cset -f -y 0x01 0x21 0x68 0x20 #Automatic white balance bias
+#sleep .5
+#i2cset -f -y 0x01 0x21 0x6B 0x22 #Advanced white balance
+#sleep .5
+i2cset -f -y 0x01 0x21 0x69 0x00 #Auto White Balance Controls
+sleep .5
+i2cset -f -y 0x01 0x21 0xA6 0x03 #Special digital effect, enable Hue and Saturation
+sleep .5
+i2cset -f -y 0x01 0x21 0xA8 0x80 #Increase V saturation
+sleep .5

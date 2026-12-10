@@ -1,8 +1,14 @@
-/*
- * LED.h
+/** @file led.h
+ *  @brief Function prototypes for managing LEDs
+ *
+ *  Since these are just done as register manipulation defines, a
+ *  C file isn't necessary.
+ *
+ *  @author Bill Merryman
+ *  @bug No known bugs.
  *
  *  Created on: Nov 4, 2017
- *      Author: Bill
+ *
  */
 
 #ifndef LED_H_

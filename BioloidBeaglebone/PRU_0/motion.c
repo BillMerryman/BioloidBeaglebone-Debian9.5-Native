@@ -1,8 +1,15 @@
-/*
- * motion.c
+/** @file motion.c
+ *  @brief Functions for translating motion pages to servo positions over time.
+ *
+ *  These functions load motion pages and maintain state over time that is
+ *  transferred to servos as positions, thus resulting in the servo motions,
+ *  and so the robot motion, as described by the motion page.
+ *
+ *  @author Bill Merryman
+ *  @bug No known bugs.
  *
  *  Created on: Dec 22, 2013
- *      Author: Bill
+ *
  */
 
 #include <string.h>
@@ -122,13 +129,20 @@ bool motionDoPose(int pageNumber, int poseNumber)
 }
 
 /*
- * This function is used both directly to initiate a page externally, and by
- * the page processing function to load subsequent pages for a multi-page
- * motion.
+ * This function is used to initiate a page externally
  */
 bool motionLoadPage(byte pageNumber, MOTION_PAGE *page)
 {
 	if(scenePlaying) return FALSE;
+	return motionCopyPage(pageNumber, page);
+}
+
+/*
+ * Copies a page out of the page table. Unlike motionLoadPage() this does NOT refuse while a scene is playing, because
+ * motionProcess() itself has to fetch the next linked page in the middle of playback.
+ */
+bool motionCopyPage(byte pageNumber, MOTION_PAGE *page)
+{
 	byte *sourcePage = (byte *)(&(motionPages[pageNumber]));
 	byte *destinationPage = (byte *)page;
 
@@ -319,7 +333,7 @@ void motionProcess(void){
                 {
                     // Loading the next page (same memory copy, read different file)
                     if(currentPageIndex != nextPageIndex)
-						motionLoadPage(nextPageIndex, &nextPage);
+						motionCopyPage(nextPageIndex, &nextPage);
                     else
                         nextPage = currentPage;
 

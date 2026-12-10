@@ -1,9 +1,16 @@
-/*
- * uart.c
+/** @file uart.c
+ *  @brief Functions for communicating from the PRU to the servos
+ *
+ *  These functions are for communicating from the PRU to the servos.
+ *
+ *  @author Bill Merryman
+ *  @bug No known bugs.
  *
  *  Created on: Dec 27, 2015
- *      Author: Bill
+ *
+ *
  */
+
 #include <stdint.h>
 
 #include "common.h"
@@ -20,8 +27,9 @@ volatile register unsigned int __R31;
 
 extern volatile pruUart CT_UART;
 
-#pragma NOINIT(g_DDRUart);
-unsigned char *g_DDRUart;
+//commented out 072720, believe unused legacy
+//#pragma NOINIT(g_DDRUart);
+//unsigned char *g_DDRUart;
 
 volatile byte uartRxReadPosition = 0;
 volatile byte uartRxWritePosition = 0;
@@ -101,8 +109,8 @@ void uartTxPacket(byte ID, byte instruction, byte *TxParameters, byte TxParamete
 		}
 	}
 
-	uartTxBuffer[uartTxWritePosition++] = 0xFF;
-	uartTxBuffer[uartTxWritePosition++] = 0xFF;
+	uartTxBuffer[uartTxWritePosition++] = UART_PACKET_FLAG_SENTINEL_VALUE;
+	uartTxBuffer[uartTxWritePosition++] = UART_PACKET_FLAG_SENTINEL_VALUE;
     uartTxBuffer[uartTxWritePosition++] = ID;
 	byte packetLength = UART_PARAMETER_LENGTH_WIDTH + UART_INSTRUCTION_WIDTH + TxParameterLength; //Length(Parameter,Instruction,Checksum)
     uartTxBuffer[uartTxWritePosition++] = packetLength;
@@ -126,6 +134,9 @@ void uartTxPacket(byte ID, byte instruction, byte *TxParameters, byte TxParamete
 		while (!CT_UART.LSR_bit.TEMT);
 	}
 
+	//Removed this from uartRxPacket and placed here 072720
+	UART_RECEIVE_ENABLE;
+
 }
 
 UARTError uartRxPacket(byte bID, byte *dynamixelError, byte *bpRxParameters, byte bRxParameterLength)
@@ -133,12 +144,30 @@ UARTError uartRxPacket(byte bID, byte *dynamixelError, byte *bpRxParameters, byt
 
 	unsigned int uartTimeout;
 
-	UART_RECEIVE_ENABLE;
+	//Commented out and moved to uartTxPacket 072720
+	//UART_RECEIVE_ENABLE;
 
 	while(expectedResponseLength > 0)
 	{
 		/*
-		 * going for a 1 millisecond timeout here.
+		 * The code for the following loop compiles to this:
+
+			||$C$L14||:
+			;***	-----------------------g4:
+			;*** 167	-----------------------    if ( *(&CT_UART+20)&1u ) goto g7;
+				.dwpsn	file "uart.c",line 167,column 9,is_stmt,isa 0
+					LBCO      &r19, __PRU_CREG_PRU_UART, $CSBREL(||CT_UART||+20), 4 ; [ALU_PRU] |167| CT_UART
+					QBBS      ||$C$L15||, r19, 0x00 ; [ALU_PRU] |167|
+			;* --------------------------------------------------------------------------*
+			;*** 169	-----------------------    if ( (--uartTimeout) != 0xffffffffu ) goto g4;
+				.dwpsn	file "uart.c",line 169,column 4,is_stmt,isa 0
+					SUB       r18, r18, 0x01        ; [ALU_PRU] |169| uartTimeout,uartTimeout
+					FILL      &r19, 4               ; [ALU_PRU] |169|
+					QBNE      ||$C$L14||, r19, r18  ; [ALU_PRU] |169| uartTimeout
+			;* --------------------------------------------------------------------------*
+
+		 *
+		 * We are going for a 1 millisecond timeout here.
 		 * The generated assembler for the loop appears to take 30 nanoseconds:
 		 * 10 nanoseconds for the LBCO instruction, 5 nanoseconds for
 		 * each of the four other instructions.
@@ -160,7 +189,7 @@ UARTError uartRxPacket(byte bID, byte *dynamixelError, byte *bpRxParameters, byt
 		expectedResponseLength--;
 	}
 
-	while(uartRxBuffer[uartRxReadPosition] != 0xFF || uartRxBuffer[(byte)(uartRxReadPosition + 1)] != 0xFF)
+	while(uartRxBuffer[uartRxReadPosition] != UART_PACKET_FLAG_SENTINEL_VALUE || uartRxBuffer[(byte)(uartRxReadPosition + 1)] != UART_PACKET_FLAG_SENTINEL_VALUE)
 	{
 		uartRxReadPosition++;
 		if(uartRxReadPosition == uartRxWritePosition)

@@ -3,7 +3,7 @@
 echo "Running overlayPinConfig.sh to set pinmux and start pwm"; \
 ./SupportingMaterial/OverlayScripts/overlayPinConfig.sh; \
 echo "Running GRB422-QVGA.sh to configure camera"; \
-./SupportingMaterial/CameraManipulationScripts/GRB422-QVGA.sh; \
+./SupportingMaterial/CameraManipulationScripts/OV7675-GRB422-QVGA.sh; \
 ./SupportingMaterial/CameraManipulationScripts/SetViewport.sh; \
 echo "Launching BioloidBeaglebone"; \
 ./BioloidBeaglebone \

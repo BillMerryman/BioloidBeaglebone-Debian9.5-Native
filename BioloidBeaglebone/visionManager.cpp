@@ -319,7 +319,7 @@ void visionManagerProcessDarknet()
 										0.007843f,
 										resized,
 										Scalar(127.5));
-     
+
 	darknetNet.setInput(blob);
 	vector<Mat> outs;
 	darknetNet.forward(outs, unconnectedOutputLayersNames);

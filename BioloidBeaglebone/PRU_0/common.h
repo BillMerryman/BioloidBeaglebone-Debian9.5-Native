@@ -1,8 +1,14 @@
-/*
- * common.h
+/** @file common.h
+ *  @brief Defines for debugging, and for byte and bool
+ *
+ *  Defines for debugging and a couple of types that should probably be moved,
+ *  byte and bool.
+ *
+ *  @author Bill Merryman
+ *  @bug No known bugs.
  *
  *  Created on: Dec 27, 2015
- *      Author: Bill
+ *
  */
 
 #ifndef COMMON_H_
